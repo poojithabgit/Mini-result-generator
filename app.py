@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template_string, send_from_directory
+from flask import Flask, request, jsonify, render_template_string
 import os
 import numpy as np
 import pandas as pd
@@ -30,11 +30,6 @@ class StudentResult(db.Model):
 # Create tables if they do not exist
 with app.app_context():
     db.create_all()
-
-# Route to serve the VTU logo locally to avoid hotlinking / CORS issues in the browser
-@app.route("/vtu_logo.png")
-def get_vtu_logo():
-    return send_from_directory(os.path.abspath(os.path.dirname(__file__)), "vtu_logo.png")
 
 HTML_PAGE = """
 <!DOCTYPE html>
@@ -278,7 +273,6 @@ HTML_PAGE = """
             transform: translate(-50%, -50%);
             width: 290px;
             height: 290px;
-            background-image: url('/vtu_logo.png');
             background-repeat: no-repeat;
             background-position: center;
             background-size: contain;
@@ -763,7 +757,7 @@ HTML_PAGE = """
             const overallClass = data.overall_status === "PASS" ? "pass" : "fail";
             return `
                 <div class="result-header">
-                    <img src="/vtu_logo.png" alt="VTU Logo" class="result-logo">
+                    <div class="result-logo" aria-hidden="true">VTU</div>
                     <div class="result-title-group">
                         <h2>VISVESVARAYA TECHNOLOGICAL UNIVERSITY</h2>
                         <p class="result-subtitle">Belagavi, Karnataka, India</p>
