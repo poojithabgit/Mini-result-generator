@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+
+# Local application data
+vtu_results.db
+
+# Private/reference documents
+Poojitha_Resume.pdf
+Poojitha_Resume_OriginalStyle-1 (1).pdf
+the_mckinsey_way.pdf
